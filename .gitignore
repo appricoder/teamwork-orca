@@ -1,0 +1,5 @@
+node_modules/
+.orca/
+.claude/settings.local.json
+docs/
+.tasks/

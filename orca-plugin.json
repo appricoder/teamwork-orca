@@ -1,0 +1,137 @@
+{
+  "manifestVersion": 2,
+  "id": "teamwork-orca",
+  "name": "Teamwork for Orca",
+  "version": "1.0.0",
+  "description": "Your Teamwork.com tasks in Orca: start a workspace and an agent on a task in one click, follow the agent's status next to the task, and let agents comment through the Teamwork MCP server.",
+  "author": {
+    "name": "appricoder",
+    "url": "https://github.com/appricoder"
+  },
+  "repository": "https://github.com/appricoder/teamwork-orca",
+  "homepage": "https://teamwork-orca.appricoder.com",
+  "license": "MIT",
+  "icon": "assets/icon.png",
+  "cover": {
+    "path": "assets/cover.png",
+    "alt": "Teamwork for Orca: the task list and the In progress tab with agent status"
+  },
+  "screenshots": [
+    {
+      "path": "assets/screenshots/tasks-dark.png",
+      "alt": "Your Teamwork tasks with due date filters, stages and unread comments",
+      "caption": "Your tasks in a sidebar panel",
+      "theme": "dark"
+    },
+    {
+      "path": "assets/screenshots/tasks-light.png",
+      "alt": "Your Teamwork tasks with due date filters, stages and unread comments",
+      "caption": "Your tasks in a sidebar panel",
+      "theme": "light"
+    },
+    {
+      "path": "assets/screenshots/detail-dark.png",
+      "alt": "A task opened in the panel with its description, stage and comments",
+      "caption": "Read the task and its comments",
+      "theme": "dark"
+    },
+    {
+      "path": "assets/screenshots/detail-light.png",
+      "alt": "A task opened in the panel with its description, stage and comments",
+      "caption": "Read the task and its comments",
+      "theme": "light"
+    },
+    {
+      "path": "assets/screenshots/start-dark.png",
+      "alt": "The Start form with the Orca project, workspace name, agent and stage",
+      "caption": "Start an agent on a task",
+      "theme": "dark"
+    },
+    {
+      "path": "assets/screenshots/start-light.png",
+      "alt": "The Start form with the Orca project, workspace name, agent and stage",
+      "caption": "Start an agent on a task",
+      "theme": "light"
+    }
+  ],
+  "engines": {
+    "orca": ">=1.4.259"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.ts",
+  "contributes": {
+    "panels": [
+      {
+        "id": "teamwork-orca",
+        "title": "Teamwork",
+        "icon": "check",
+        "entry": "src/panel.tsx",
+        "ui": "components"
+      }
+    ],
+    "events": [
+      { "on": "agent.status.changed" },
+      { "on": "workspace.removed" }
+    ],
+    "settings": [
+      {
+        "key": "defaultAgent",
+        "title": "Default agent",
+        "description": "Agent preselected in the Start form when there is no previous choice. Leave empty for claude.",
+        "type": "string",
+        "default": "",
+        "maxLength": 64,
+        "placeholder": "claude"
+      },
+      {
+        "key": "workspaceName",
+        "title": "Workspace name",
+        "description": "Default name of the workspace a task gets, and of its branch. {id} is the task id, {slug} a short form of the task name, for example {id} or feature/{id}-{slug}. Orca adds its own branch prefix if one is set in Orca. You can change the name for each task when you start it.",
+        "type": "string",
+        "default": "tw-{id}-{slug}",
+        "maxLength": 200,
+        "placeholder": "tw-{id}-{slug}"
+      },
+      {
+        "key": "moveOnStart",
+        "title": "Move task to \"In progress\" on Start",
+        "description": "When the task's project uses a workflow, move the task to its in-progress stage (named In progress, Doing, Started or WIP) after the workspace is created.",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "key": "commentOnStart",
+        "title": "Comment on the task on Start",
+        "description": "Post a short comment to the Teamwork task saying that work started in Orca, with the workspace name and the agent.",
+        "type": "boolean",
+        "default": false
+      },
+      {
+        "key": "notifyWhenWaiting",
+        "title": "Notify when an agent needs you",
+        "description": "Show a notification when the agent working on a linked task stops and waits for input.",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "key": "includeSubtasks",
+        "title": "Show subtasks",
+        "description": "Include subtasks in the task list.",
+        "type": "boolean",
+        "default": false
+      }
+    ]
+  },
+  "capabilities": [
+    { "kind": "storage:own" },
+    { "kind": "secrets:own" },
+    { "kind": "settings:own" },
+    { "kind": "workspace:read" },
+    { "kind": "workspace:write" },
+    { "kind": "workspace:create" },
+    { "kind": "agent:read" },
+    { "kind": "agent:launch" },
+    { "kind": "notifications:show" }
+  ]
+}

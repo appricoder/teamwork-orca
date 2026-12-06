@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<link rel="icon" type="image/png" href="icon.png">
+<title>Teamwork for Orca</title>
+<style>
+  :root { color-scheme: light dark; --bg: #fff; --fg: #1d1d1f; --muted: #6e6e73; --accent: #2563eb; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #161618; --fg: #f2f2f4; --muted: #a1a1a6; --accent: #60a5fa; } }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 640px; margin: 10vh auto 0; padding: 0 16px 48px; }
+  h1 { font-size: 26px; margin: 0 0 4px; }
+  h2 { font-size: 18px; margin: 28px 0 6px; }
+  p, li { color: var(--muted); }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Teamwork for Orca</h1>
+  <p>An open-source plugin for the Orca desktop app that brings your Teamwork.com tasks into Orca. It is not made by or affiliated with Teamwork.com.</p>
+
+  <h2>Why you were sent here</h2>
+  <p>When you sign in to Teamwork from the plugin, Teamwork sends you back to this site. The sign-in page here passes the one-time sign-in code to Orca on your own computer (address 127.0.0.1). The page itself sends it nowhere else.</p>
+
+  <h2>What this site does not do</h2>
+  <ul>
+    <li>It never sees your Teamwork password. You type it only on teamwork.com.</li>
+    <li>It is a static page on GitHub Pages: no server of its own, no cookies, no analytics and no third-party scripts.</li>
+    <li>It keeps nothing. The sign-in code arrives in the page address, so the hosting may see it in its logs, but the code works only once and is useless without a secret that only the plugin on your computer has.</li>
+  </ul>
+
+  <h2>Source code</h2>
+  <p>Everything, including these pages, is public: <a href="https://github.com/appricoder/teamwork-orca">github.com/appricoder/teamwork-orca</a>.</p>
+</main>
+</body>
+</html>
