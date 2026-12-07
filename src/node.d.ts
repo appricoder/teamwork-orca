@@ -9,6 +9,7 @@ declare module 'node:child_process' {
     readonly exitCode: number | null
     readonly stdout: Readable | null
     readonly stderr: Readable | null
+    kill(signal?: string): boolean
     on(event: 'exit', listener: (code: number | null) => void): this
     on(event: 'error', listener: (error: Error & { code?: string }) => void): this
   }
@@ -22,10 +23,18 @@ declare module 'node:child_process' {
 declare module 'node:fs' {
   function existsSync(path: string): boolean
   function readdirSync(path: string): string[]
+  function mkdtempSync(prefix: string): string
+  function writeFileSync(path: string, data: string): void
+  function rmSync(path: string, options?: { recursive?: boolean; force?: boolean }): void
+  function lstatSync(path: string): { isDirectory(): boolean; uid: number; mode: number; mtimeMs: number }
+  function mkdirSync(path: string): void
+  function chmodSync(path: string, mode: number): void
+  function symlinkSync(target: string, path: string): void
 }
 
 declare module 'node:os' {
   function homedir(): string
+  function tmpdir(): string
 }
 
 declare module 'node:path' {
@@ -36,6 +45,8 @@ declare module 'node:path' {
 
 declare const process: {
   readonly platform: string
+  readonly execPath: string
+  getuid?: () => number
   readonly env: Record<string, string | undefined>
   kill(pid: number, signal?: string): boolean
 }

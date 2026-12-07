@@ -75,7 +75,11 @@ npx @teamwork/get-bearer-token@1.6.1
 3. Generate the bearer token of that app. It starts with `tkn.` and does not expire.
 4. Paste it into the panel.
 
-The tool keeps its own sign-in in `~/.config/teamwork-bearer-token/`. Started from a terminal, stop it with Ctrl+C when you have the token. See [@teamwork/get-bearer-token](https://www.npmjs.com/package/@teamwork/get-bearer-token).
+See [@teamwork/get-bearer-token](https://www.npmjs.com/package/@teamwork/get-bearer-token).
+
+Prefer the button. The tool (1.6.1) listens on all network interfaces and gives its Teamwork sign-in to anyone who reaches port 8123 while it runs, including other computers on the same network. Started from the panel, the plugin makes it listen on 127.0.0.1 only and refuse requests for other host names and, in current browsers, requests made by other websites (except opening its start page in a tab, which Teamwork's sign-in needs; it cannot be shown in another site's frame), and stops it if that protection does not load. Programs on your computer can still reach it, so get the token and connect without delay: connecting stops the tool. On macOS and Linux the plugin also keeps the tool's sign-in in a private temporary folder that it removes when the tool stops, or, if Orca quit while the tool ran, at the first Get a token at least 17 minutes later. A website can still make the tool sign in to another Teamwork account through its sign-in page, because the tool does not check where a sign-in started: if the page shows an account that is not yours, do not use its token.
+
+Started from a terminal, none of this applies, and the tool keeps its sign-in in `~/.config/teamwork-bearer-token/auth.json` (in `$XDG_CONFIG_HOME/teamwork-bearer-token/` if you set XDG_CONFIG_HOME, on Windows `%APPDATA%\teamwork-bearer-token\auth.json`), on macOS and Linux readable by other users of the computer. Stop it with Ctrl+C as soon as you have the token, then delete that file.
 
 A built-in "Sign in with Teamwork" button is planned for a later version.
 
@@ -116,7 +120,7 @@ Orca shows these when you install the plugin. Why each one is needed:
 
 The plugin's worker runs as a Node process with your user rights. The permissions above limit only what it can do in Orca.
 
-The plugin talks only to your Teamwork site. Get a token also downloads the token tool from npm.
+The plugin talks only to your Teamwork site. Get a token also downloads the token tool from npm. The tool's version is pinned, its dependencies come in the newest versions their ranges allow, and their install scripts do not run.
 
 ## Settings
 
