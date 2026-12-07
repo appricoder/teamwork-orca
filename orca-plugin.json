@@ -2,7 +2,7 @@
   "manifestVersion": 2,
   "id": "teamwork-orca",
   "name": "Teamwork for Orca",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Your Teamwork.com tasks in Orca: start a workspace and an agent on a task in one click, follow the agent's status next to the task, and let agents comment through the Teamwork MCP server.",
   "author": {
     "name": "appricoder",

@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.0.1 - 2026-12-07
 
 Security fixes. If you pressed Get a token in 1.0.0, delete `~/.config/teamwork-bearer-token/auth.json` (`$XDG_CONFIG_HOME/teamwork-bearer-token/auth.json` if you set XDG_CONFIG_HOME, on Windows `%APPDATA%\teamwork-bearer-token\auth.json`): it holds the token tool's Teamwork sign-in, and on macOS and Linux other users of the computer can read it.
 
